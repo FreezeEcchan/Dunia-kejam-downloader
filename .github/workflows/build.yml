@@ -1,39 +1,38 @@
 
 name: Build Dunia Kejam Downloader
 
-on:
+"on":
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Ambil source
+      - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Siapkan Java
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Siapkan Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Ekstrak ZIP
-        run: |
-          unzip -o Dunia_Kejam_Downloader_Source_v2.zip -d extracted
+      - name: Extract project ZIP
+        run: unzip -o Dunia_Kejam_Downloader_Source_v2.zip -d extracted
 
       - name: Build APK
-        run: |
-          gradle -p extracted/DuniaKejamDownloader :app:assembleDebug
+        run: gradle -p extracted/DuniaKejamDownloader :app:assembleDebug
 
-      - name: Simpan APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Dunia-Kejam-Downloader
